@@ -94,6 +94,11 @@ def run(args) -> int:
             log.error("完全抓不到股價（可能是 Yahoo 暫時故障），這次先跳過。")
             return 1
     missing = resolve(cfg.all_stocks(), closes)
+    if missing and not args.demo:
+        # 偶爾會因為同時下載太多而失敗，抓不到的再慢慢重試一次
+        retry = [c for st in cfg.all_stocks() if st.symbol is None for c in st.candidates]
+        closes.update(download_closes(retry, threads=False))
+        missing = resolve(cfg.all_stocks(), closes)
     if missing:
         log.warning("以下 %d 支股票抓不到資料，請檢查 themes.yaml 的代號：\n  %s",
                     len(missing), "\n  ".join(missing))
