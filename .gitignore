@@ -1,0 +1,5 @@
+docs/data.json
+state/
+site/
+__pycache__/
+*.pyc
