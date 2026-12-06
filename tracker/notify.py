@@ -101,6 +101,10 @@ def send_line(html: str) -> bool:
 def send(html: str, state: dict) -> bool:
     sent_tg = send_telegram(html, state)
     sent_line = send_line(html)
+    if sent_tg:
+        log.info("已發送到 Telegram")
+    if sent_line:
+        log.info("已發送到 LINE")
     if not (sent_tg or sent_line):
         log.warning("沒有設定任何通知管道，或發送失敗。訊息內容如下：\n%s", html_to_text(html))
     return sent_tg or sent_line

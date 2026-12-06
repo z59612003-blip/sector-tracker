@@ -20,9 +20,12 @@ def _normalize(series: pd.Series) -> pd.Series:
     return s[~s.index.duplicated(keep="last")].sort_index()
 
 
-def download_closes(symbols: list[str], period: str = "3mo") -> dict[str, pd.Series]:
+def download_closes(symbols: list[str], period: str = "3mo", threads: bool = True) -> dict[str, pd.Series]:
     """回傳 {Yahoo代號: 收盤價序列}，抓不到的代號不會出現在結果中。"""
     import yfinance as yf
+
+    # 台股/韓股會同時試 .TW/.TWO、.KS/.KQ，其中一個一定抓不到，關掉這些預期中的錯誤訊息
+    logging.getLogger("yfinance").setLevel(logging.CRITICAL)
 
     out: dict[str, pd.Series] = {}
     symbols = sorted(set(symbols))
@@ -30,7 +33,7 @@ def download_closes(symbols: list[str], period: str = "3mo") -> dict[str, pd.Ser
         chunk = symbols[i:i + CHUNK]
         try:
             df = yf.download(chunk, period=period, interval="1d", group_by="ticker",
-                             auto_adjust=True, threads=True, progress=False)
+                             auto_adjust=True, threads=threads, progress=False)
         except Exception as e:  # 網路錯誤時整批略過
             log.warning("下載股價失敗 %s...: %s", chunk[:3], e)
             continue
