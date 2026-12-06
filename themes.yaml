@@ -130,7 +130,7 @@ themes:
       ja: 光通信 関連株 OR 光ファイバー 株
       ko: 광통신 관련주 OR 광트랜시버
     US: [COHR Coherent, LITE Lumentum, AAOI Applied Optoelectronics, FN Fabrinet, CIEN Ciena, AXTI AXT]
-    TW: [4908 前鼎, 3234 光環, 6426 統新, 6451 訊芯-KY, 2455 全新, 4979 華星光, 6442 光聖, 4977 眾達-KY]
+    TW: [3081 聯亞, 2455 全新, 4971 英特磊-KY, 4991 環宇-KY, 3105 穩懋, 3234 光環, 3450 聯鈞, 4908 前鼎, 6426 統新, 6451 訊芯-KY, 4979 華星光, 6442 光聖, 4977 眾達-KY]
     JP: [5801 古河電工, 5802 住友電工, 5803 フジクラ, 6834 精工技研]
     KR: [138080 OE Solutions]
 
@@ -309,3 +309,27 @@ themes:
     US: [NEM Newmont, AEM Agnico Eagle, WPM Wheaton Precious]
     JP: [5713 住友金属鉱山]
     KR: [010130 高麗亞鉛]
+
+  - id: software
+    name: 軟體/SaaS
+    news:
+      zh: 軟體股 OR SaaS OR AI軟體
+      en: software stocks OR SaaS stocks OR AI software
+      ja: ソフトウェア 関連株 OR SaaS 株
+      ko: 소프트웨어 관련주
+    US: [MSFT Microsoft, ORCL Oracle, CRM Salesforce, NOW ServiceNow, ADBE Adobe, SNOW Snowflake, DDOG Datadog, MDB MongoDB, PLTR Palantir]
+    TW: [6214 精誠, 5203 鼎捷, 6752 叡揚, 2453 凌群, 2427 三商電, 2471 資通, 6112 邁達特]
+    JP: [4307 野村総合研究所, 4684 オービック, 3626 TIS, 4443 Sansan, 4478 freee, 3697 SHIFT]
+    KR: [035420 NAVER, 035720 Kakao, 012510 Douzone Bizon, 018260 三星SDS]
+
+  - id: cybersecurity
+    name: 資安
+    news:
+      zh: 資安 概念股 OR 資安 族群 OR 網路安全
+      en: cybersecurity stocks
+      ja: サイバーセキュリティ 関連株
+      ko: 보안주 OR 사이버보안 관련주
+    US: [CRWD CrowdStrike, PANW Palo Alto, ZS Zscaler, FTNT Fortinet, NET Cloudflare, S SentinelOne, OKTA Okta]
+    TW: [6690 安基資訊, 7765 中華資安, 6865 果核, 2480 敦陽科, 3029 零壹, 6163 華電聯網]
+    JP: [4704 トレンドマイクロ, 3692 FFRIセキュリティ, 2326 デジタルアーツ, 4493 サイバーセキュリティクラウド]
+    KR: [053800 AhnLab, 263860 Genians, 150900 Fasoo, 042510 RaonSecure]
