@@ -41,7 +41,7 @@ themes:
       ko: 우주항공 관련주 OR 위성 관련주
     US: [ASTS AST SpaceMobile, RKLB Rocket Lab, IRDM Iridium, VSAT Viasat, PL Planet Labs, LUNR Intuitive Machines, GSAT Globalstar]
     TW: [3491 昇達科, 2313 華通, 6285 啟基, 2314 台揚, 6271 同欣電, 3062 建漢]
-    JP: [9348 ispace, 186A アストロスケール, 5595 QPS研究所]
+    JP: [9348 ispace, 186A アストロスケール, 9412 スカパーJSAT]
     KR: [099320 Satrec Initiative, 211270 AP衛星, 189300 Intellian, 012450 韓華航太]
 
   - id: passive
@@ -76,7 +76,7 @@ themes:
       ja: 太陽光 関連株 OR ペロブスカイト
       ko: 태양광 관련주
     US: [FSLR First Solar, ENPH Enphase, SEDG SolarEdge, NXT Nextracker, RUN Sunrun, ARRY Array]
-    TW: [3576 聯合再生, 6443 元晶, 5483 中美晶, 6806 森崴能源]
+    TW: [3576 聯合再生, 6443 元晶, 5483 中美晶, 6244 茂迪]
     JP: [1407 ウエストHD, 9519 レノバ]
     KR: [009830 韓華 Solutions, 010060 OCI Holdings, 322000 HD現代能源方案]
 
@@ -197,7 +197,7 @@ themes:
       ja: ドローン 関連株
       ko: 드론 관련주
     US: [AVAV AeroVironment, KTOS Kratos, RCAT Red Cat, UMAC Unusual Machines, ONDS Ondas]
-    TW: [8033 雷虎, 5371 中光電, 2634 漢翔]
+    TW: [8033 雷虎, 5222 全訊, 2634 漢翔]
     JP: [6232 ACSL, 278A Terra Drone]
 
   - id: defense
@@ -320,7 +320,7 @@ themes:
     US: [MSFT Microsoft, ORCL Oracle, CRM Salesforce, NOW ServiceNow, ADBE Adobe, SNOW Snowflake, DDOG Datadog, MDB MongoDB, PLTR Palantir]
     TW: [6214 精誠, 5203 鼎捷, 6752 叡揚, 2453 凌群, 2427 三商電, 2471 資通, 6112 邁達特]
     JP: [4307 野村総合研究所, 4684 オービック, 3626 TIS, 4443 Sansan, 4478 freee, 3697 SHIFT]
-    KR: [035420 NAVER, 035720 Kakao, 012510 Douzone Bizon, 018260 三星SDS]
+    KR: [035420 NAVER, 035720 Kakao, 030520 Hancom, 018260 三星SDS]
 
   - id: cybersecurity
     name: 資安
