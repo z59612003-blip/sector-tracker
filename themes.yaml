@@ -281,13 +281,16 @@ themes:
     KR: [207940 三星生物製劑, 068270 Celltrion, 196170 Alteogen]
 
   - id: quantum
-    name: 量子電腦
+    name: 量子電腦/量子加密
     news:
-      zh: 量子電腦 概念股
-      en: quantum computing stocks
-      ja: 量子コンピューター 関連株
-      ko: 양자컴퓨터 관련주
-    US: [IONQ IonQ, RGTI Rigetti, QBTS D-Wave, QUBT Quantum Computing]
+      zh: 量子電腦 概念股 OR 後量子密碼 OR 量子運算
+      en: quantum computing stocks OR post-quantum cryptography
+      ja: 量子コンピューター 関連株 OR 耐量子暗号
+      ko: 양자컴퓨터 관련주 OR 양자암호
+    US: [IONQ IonQ, RGTI Rigetti, QBTS D-Wave, QUBT Quantum Computing, IBM IBM]
+    TW: [2312 金寶, 2324 仁寶, 6829 千附精密, 2317 鴻海]
+    JP: [6597 HPCシステムズ, 3687 フィックスターズ, 7713 シグマ光機, 6702 富士通, 6701 NEC]
+    KR: [046970 Wooriro, 356680 AXGATE, 203650 Dream Security, 115500 KCS, 456010 ICTK, 208710 Photon]
 
   - id: hydrogen
     name: 氫能/燃料電池
