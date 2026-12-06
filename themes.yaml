@@ -122,6 +122,18 @@ themes:
     TW: [3081 聯亞, 3363 上詮, 4979 華星光, 3163 波若威, 3450 聯鈞, 6442 光聖, 4977 眾達-KY]
     JP: [5801 古河電工, 5802 住友電工, 5803 フジクラ]
 
+  - id: optical_comm
+    name: 光通訊
+    news:
+      zh: 光通訊 OR 光模組 OR 800G 光收發 OR 1.6T 光模組
+      en: optical transceiver stocks OR optical networking stocks OR 1.6T transceiver
+      ja: 光通信 関連株 OR 光ファイバー 株
+      ko: 광통신 관련주 OR 광트랜시버
+    US: [COHR Coherent, LITE Lumentum, AAOI Applied Optoelectronics, FN Fabrinet, CIEN Ciena, AXTI AXT]
+    TW: [4908 前鼎, 3234 光環, 6426 統新, 6451 訊芯-KY, 2455 全新, 4979 華星光, 6442 光聖, 4977 眾達-KY]
+    JP: [5801 古河電工, 5802 住友電工, 5803 フジクラ, 6834 精工技研]
+    KR: [138080 OE Solutions]
+
   - id: memory
     name: 記憶體
     news:
