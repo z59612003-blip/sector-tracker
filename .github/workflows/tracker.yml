@@ -2,6 +2,79 @@ name: 族群漲勢追蹤
 
 on:
   schedule:
+    # 時間是 UTC。週一到週五每 30 分鐘跑一次：
+    - cron: "17,47 0-8 * * 1-5"    # 台北 08:17–16:47：台、日、韓盤中＋收盤摘要
+    - cron: "17,47 13-23 * * 1-5"  # 台北 21:17–隔天 07:47：美股盤中＋收盤摘要
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "發一則測試通知（含目前排行）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sector-tracker
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安裝套件
+        run: pip install -r requirements.txt
+
+      - name: 取回上一次的資料（新聞快取與通知紀錄）
+        run: |
+          git fetch origin gh-pages --depth=1 || exit 0
+          git show origin/gh-pages:data.json > docs/data.json 2>/dev/null || rm -f docs/data.json
+          mkdir -p state
+          git show origin/gh-pages:state.json > state/state.json 2>/dev/null || rm -f state/state.json
+
+      - name: 執行追蹤
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          export DASHBOARD_URL="https://${owner}.github.io/${GITHUB_REPOSITORY#*/}/"
+          if [ "${{ inputs.test }}" = "true" ]; then
+            python -m tracker.main --test
+          else
+            python -m tracker.main
+          fi
+
+      - name: 準備網頁
+        run: |
+          mkdir -p site
+          cp docs/index.html docs/data.json site/
+          cp state/state.json site/state.json
+          touch site/.nojekyll
+
+      - name: 發布儀表板（gh-pages 分支，只保留最新一版）
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: 更新族群資料
+name: 族群漲勢追蹤
+
+on:
+  schedule:
     # 時間是 UTC。週一到週五每小時跑一次：
     - cron: "7 0-8 * * 1-5"    # 台北 08:07–16:07：台、日、韓盤中＋收盤摘要
     - cron: "7 13-23 * * 1-5"  # 台北 21:07–隔天 07:07：美股盤中＋收盤摘要
