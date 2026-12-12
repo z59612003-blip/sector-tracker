@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>族群漲勢追蹤｜美台日韓</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --surface: #ffffff; --ink: #1d1d1b; --ink-2: #5f5f5a; --ink-3: #8f8f88;
+    --line: #e6e5e0; --accent: #2f5bd3; --up: 214, 52, 52; --down: 26, 140, 80; --chip: #efeeea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --surface: #1e1e1c; --ink: #f0efea; --ink-2: #b4b3ad; --ink-3: #85847e;
+      --line: #2f2f2c; --accent: #7d9cf0; --up: 240, 90, 90; --down: 60, 180, 115; --chip: #2a2a27;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 14px 12px 60px; }
+  h1 { font-size: 20px; margin: 4px 0 2px; }
+  .sub { color: var(--ink-3); font-size: 12.5px; }
+  .mkts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0; }
+  .mkt { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; }
+  .mkt b { font-size: 13px; } .mkt .st { font-size: 11px; color: var(--ink-3); float: right; }
+  .mkt .st.open { color: var(--accent); font-weight: 600; }
+  .mkt .v { font-size: 13px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 6px 0 8px; display: flex; flex-direction: column; gap: 6px; }
+  .seg { display: flex; background: var(--chip); border-radius: 9px; padding: 3px; gap: 2px; }
+  .seg button { flex: 1; border: 0; background: transparent; color: var(--ink-2); padding: 6px 0;
+    font: inherit; font-size: 14px; border-radius: 7px; cursor: pointer; }
+  .seg button.on { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .seg.small button { font-size: 13px; padding: 4px 0; }
+  .legend { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-3); }
+  .legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+  .row { display: grid; align-items: center; gap: 4px; padding: 9px 10px; cursor: pointer; }
+  .row.grid4 { grid-template-columns: minmax(0,1fr) repeat(4, 52px); gap: 3px; }
+  .row.grid4 .cell { font-size: 12px; letter-spacing: -.2px; }
+  .row.grid4 .name { font-size: 14px; }
+  .row.grid1 { grid-template-columns: minmax(0,1fr) 60px 60px 60px; }
+  .head { font-size: 11.5px; color: var(--ink-3); padding: 2px 10px 4px; cursor: default; }
+  .head span { text-align: center; }
+  .name { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .name .rk { color: var(--ink-3); font-weight: 400; font-size: 12px; width: 18px; flex: none; }
+  .name .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fire { font-size: 12px; }
+  .cell { text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; border-radius: 6px; padding: 5px 0; }
+  .cell.na { color: var(--ink-3); }
+  .meta { font-size: 12px; color: var(--ink-2); padding: 0 10px 9px 34px; margin-top: -4px; }
+  .detail { border-top: 1px solid var(--line); padding: 8px 10px 10px; display: none; }
+  .card.open .detail { display: block; }
+  .detail h4 { margin: 8px 0 4px; font-size: 13px; color: var(--ink-2); }
+  table.mem { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.mem td, table.mem th { padding: 4px 3px; border-bottom: 1px solid var(--line); text-align: right; }
+  table.mem th { color: var(--ink-3); font-weight: 400; font-size: 11.5px; }
+  table.mem td:first-child, table.mem th:first-child { text-align: left; }
+  .code { color: var(--ink-3); font-size: 11px; margin-left: 4px; }
+  .news a { display: block; color: var(--ink); text-decoration: none; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .news a:last-child { border-bottom: 0; }
+  .news .src { color: var(--ink-3); font-size: 11.5px; }
+  .lang { display: inline-block; font-size: 10.5px; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-right: 4px; color: var(--ink-2); }
+  .up { color: rgb(var(--up)); } .down { color: rgb(var(--down)); }
+  .section { margin-top: 18px; }
+  .section h2 { font-size: 15px; margin: 0 0 6px; }
+  .hist div { font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .muted { color: var(--ink-3); font-size: 12px; }
+  .empty { padding: 30px 10px; text-align: center; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>族群漲勢追蹤</h1>
+  <div class="sub" id="updated">載入中…</div>
+  <div class="mkts" id="mkts"></div>
+  <div class="bar">
+    <div class="seg" id="tabs"></div>
+    <div class="seg small" id="periods"></div>
+    <div class="legend"><span class="sw" style="background:rgba(var(--up),.45)"></span>漲（紅）
+      <span class="sw" style="background:rgba(var(--down),.45)"></span>跌（綠）　顏色越深漲跌越大・點族群看成分股與新聞</div>
+  </div>
+  <div id="list"></div>
+  <div class="section"><h2>近期通知紀錄</h2><div class="hist" id="hist"></div></div>
+  <div class="section muted" id="missing"></div>
+</div>
+<script>
+const MKTS = ["US", "TW", "JP", "KR"];
+const MNAME = { US: "美股", TW: "台股", JP: "日股", KR: "韓股" };
+const STATUS = { open: "盤中", just_closed: "已收盤", closed: "休市/收盤" };
+const PERIODS = [["r1d", "今日"], ["r5d", "5日"], ["r20d", "20日"]];
+const SCALE = { r1d: 5, r5d: 12, r20d: 25 };   // 顏色滿格對應的漲跌幅 %
+const LANG = { zh: "中", en: "英", ja: "日", ko: "韓" };
+let DATA = null, tab = "ALL", period = "r1d";
+const opened = new Set();
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = v => v == null ? "—" : (v > 0 ? "▲" : v < 0 ? "▼" : "") + Math.abs(v).toFixed(1) + "%";
+const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
+function heat(v) {
+  if (v == null) return "";
+  const a = Math.min(Math.abs(v) / SCALE[period], 1) * 0.42 + 0.04;
+  return `background:rgba(var(${v >= 0 ? "--up" : "--down"}),${a.toFixed(2)})`;
+}
+function ago(iso) {
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (m < 60) return `${Math.max(m, 1)} 分鐘前`;
+  if (m < 1440) return `${Math.round(m / 60)} 小時前`;
+  return `${Math.round(m / 1440)} 天前`;
+}
+const tpe = iso => new Date(iso).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+
+function renderHeader() {
+  document.getElementById("updated").textContent = `更新時間：${tpe(DATA.generated_at)}（台北）・股價約延遲 15–20 分鐘`;
+  document.getElementById("mkts").innerHTML = MKTS.map(m => {
+    const i = DATA.markets[m] || {}, b = i.bench;
+    return `<div class="mkt"><b>${MNAME[m]}</b><span class="st ${i.status === "open" ? "open" : ""}">${STATUS[i.status] || ""}</span>
+      <div class="v">${b ? esc(b.name) + ` <span class="${cls(b[period])}">${pct(b[period])}</span>` : "—"}</div></div>`;
+  }).join("");
+  document.getElementById("tabs").innerHTML = [["ALL", "綜合"], ...MKTS.map(m => [m, MNAME[m]])]
+    .map(([k, l]) => `<button class="${tab === k ? "on" : ""}" onclick="setTab('${k}')">${l}</button>`).join("");
+  document.getElementById("periods").innerHTML = PERIODS
+    .map(([k, l]) => `<button class="${period === k ? "on" : ""}" onclick="setPeriod('${k}')">${l}</button>`).join("");
+}
+
+function alertedToday(t) {
+  const day = new Date().toLocaleDateString("sv", { timeZone: "Asia/Taipei" });
+  return (DATA.history || []).some(h => h.theme === t.name && new Date(h.time).toLocaleDateString("sv", { timeZone: "Asia/Taipei" }) === day);
+}
+
+function detail(t) {
+  const mk = tab === "ALL" ? MKTS.filter(m => t.markets[m]) : [tab];
+  let h = "";
+  for (const m of mk) {
+    const d = t.markets[m]; if (!d) continue;
+    h += `<h4>${MNAME[m]}｜平均 今日 <span class="${cls(d.r1d)}">${pct(d.r1d)}</span>・上漲 ${d.breadth == null ? "—" : Math.round(d.breadth * 100) + "%"}・站上月線 ${Math.round(d.above_ma20 * 100)}%</h4>
+      <table class="mem"><tr><th>股票</th><th>今日</th><th>5日</th><th>20日</th></tr>` +
+      d.members.map(x => `<tr><td>${esc(x.name)}<span class="code">${esc(x.code)}</span></td>
+        <td class="${cls(x.r1d)}">${x.fresh ? pct(x.r1d) : "未交易"}</td><td class="${cls(x.r5d)}">${pct(x.r5d)}</td><td class="${cls(x.r20d)}">${pct(x.r20d)}</td></tr>`).join("") + `</table>`;
+  }
+  const news = t.news || [];
+  h += `<h4>相關新聞${t.news_updated ? `<span class="muted">（${ago(t.news_updated)}更新）</span>` : ""}</h4><div class="news">` +
+    (news.length ? news.map(n => `<a href="${esc(n.link)}" target="_blank" rel="noopener"><span class="lang">${LANG[n.lang] || ""}</span>${esc(n.title)}
+      <div class="src">${esc(n.source)}${n.published ? "・" + ago(n.published) : ""}</div></a>`).join("") : `<div class="muted">目前沒有抓到新聞</div>`) + `</div>`;
+  return h;
+}
+
+function renderList() {
+  const el = document.getElementById("list");
+  let themes = DATA.themes.slice();
+  if (tab === "ALL") {
+    themes.sort((a, b) => b.score - a.score);
+    el.innerHTML = `<div class="row grid4 head"><span>族群・綜合強度排序</span>${MKTS.map(m => `<span>${MNAME[m]}</span>`).join("")}</div>` +
+      themes.map((t, i) => `<div class="card ${opened.has(t.id) ? "open" : ""}" id="c-${t.id}">
+        <div class="row grid4" onclick="toggle('${t.id}')">
+          <div class="name"><span class="rk">${i + 1}</span><span class="t">${esc(t.name)}</span>${alertedToday(t) ? '<span class="fire">🔥</span>' : ""}</div>
+          ${MKTS.map(m => { const d = t.markets[m]; const v = d ? d[period] : null;
+            return `<div class="cell ${v == null ? "na" : ""}" style="${heat(v)}">${pct(v)}</div>`; }).join("")}
+        </div><div class="detail">${opened.has(t.id) ? detail(t) : ""}</div></div>`).join("");
+  } else {
+    themes = themes.filter(t => t.markets[tab]).sort((a, b) => b.markets[tab].score - a.markets[tab].score);
+    if (!themes.length) { el.innerHTML = `<div class="empty">這個市場還沒有資料</div>`; return; }
+    el.innerHTML = `<div class="row grid1 head"><span>族群・相對大盤排序</span><span>今日</span><span>5日</span><span>20日</span></div>` +
+      themes.map((t, i) => { const d = t.markets[tab];
+        const lead = d.members.slice(0, 3).map(x => `${esc(x.name)} <span class="${cls(x.r1d)}">${pct(x.r1d)}</span>`).join("、");
+        return `<div class="card ${opened.has(t.id) ? "open" : ""}" id="c-${t.id}">
+          <div class="row grid1" onclick="toggle('${t.id}')">
+            <div class="name"><span class="rk">${i + 1}</span><span class="t">${esc(t.name)}</span>${alertedToday(t) ? '<span class="fire">🔥</span>' : ""}</div>
+            ${PERIODS.map(([k]) => `<div class="cell" style="${k === period ? heat(d[k]) : ""}">${pct(d[k])}</div>`).join("")}
+          </div>
+          <div class="meta" onclick="toggle('${t.id}')">上漲 ${d.breadth == null ? "—" : Math.round(d.breadth * d.n_fresh) + "/" + d.n_fresh}・領漲：${lead}</div>
+          <div class="detail">${opened.has(t.id) ? detail(t) : ""}</div></div>`; }).join("");
+  }
+}
+
+function renderFooter() {
+  const h = DATA.history || [];
+  document.getElementById("hist").innerHTML = h.length ? h.slice(0, 15).map(x =>
+    `<div>${tpe(x.time)}　${MNAME[x.market]}・<b>${esc(x.theme)}</b> ${esc(x.type)} <span class="${cls(x.r1d)}">${pct(x.r1d)}</span></div>`).join("")
+    : `<div class="muted">還沒有通知紀錄</div>`;
+  const miss = DATA.missing || [];
+  document.getElementById("missing").textContent = miss.length ? `抓不到資料的代號（${miss.length}）：${miss.join("、")}` : "";
+}
+
+function render() { renderHeader(); renderList(); renderFooter(); }
+function setTab(k) { tab = k; render(); }
+function setPeriod(k) { period = k; render(); }
+function toggle(id) { opened.has(id) ? opened.delete(id) : opened.add(id); renderList(); }
+
+fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => { DATA = d; render(); })
+  .catch(() => { document.getElementById("updated").textContent = "還沒有資料：第一次執行完成後（約 3 分鐘）重新整理即可。"; });
+setInterval(() => fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => { DATA = d; render(); }).catch(() => {}), 10 * 60 * 1000);
+</script>
+</body>
+</html>
