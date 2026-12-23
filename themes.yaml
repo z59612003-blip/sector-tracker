@@ -40,7 +40,7 @@ themes:
       ja: 宇宙関連株 OR 衛星 株
       ko: 우주항공 관련주 OR 위성 관련주
     US: [ASTS AST SpaceMobile, RKLB Rocket Lab, IRDM Iridium, VSAT Viasat, PL Planet Labs, LUNR Intuitive Machines, GSAT Globalstar]
-    TW: [3491 昇達科, 2313 華通, 6285 啟基, 2314 台揚, 6271 同欣電, 3062 建漢]
+    TW: [3491 昇達科, 2313 華通, 6285 啟碁, 2314 台揚, 6271 同欣電, 3062 建漢]
     JP: [9348 ispace, 186A アストロスケール, 9412 スカパーJSAT]
     KR: [099320 Satrec Initiative, 211270 AP衛星, 189300 Intellian, 012450 韓華航太]
 
@@ -78,7 +78,7 @@ themes:
     US: [FSLR First Solar, ENPH Enphase, SEDG SolarEdge, NXT Nextracker, RUN Sunrun, ARRY Array]
     TW: [3576 聯合再生, 6443 元晶, 5483 中美晶, 6244 茂迪]
     JP: [1407 ウエストHD, 9519 レノバ]
-    KR: [009830 韓華 Solutions, 010060 OCI Holdings, 322000 HD現代能源方案]
+    KR: [009830 韓華Solutions, 010060 OCI Holdings, 322000 HD現代能源方案]
 
   - id: nuclear
     name: 核能
@@ -188,6 +188,18 @@ themes:
     TW: [2049 上銀, 1590 亞德客-KY, 2359 所羅門, 2464 盟立, 6188 廣明, 1504 東元, 1536 和大]
     JP: [6954 ファナック, 6506 安川電機, 6324 ハーモニック・ドライブ, 6268 ナブテスコ, 6861 キーエンス]
     KR: [277810 Rainbow Robotics, 454910 斗山機器人, 108490 Robotis]
+
+  - id: humanoid
+    name: 人形機器人零組件
+    news:
+      zh: 人形機器人 OR 靈巧手 OR 諧波減速機 OR 行星滾柱螺桿
+      en: humanoid robot stocks OR Tesla Optimus OR humanoid actuator
+      ja: ヒューマノイド 関連株 OR 人型ロボット 部品
+      ko: 휴머노이드 관련주 OR 로봇 액추에이터 OR 감속기
+    US: [TSLA Tesla, NVDA Nvidia]
+    TW: [4571 鈞興-KY, 7750 新代, 1597 直得, 4540 全球傳動, 4576 大銀微系統, 2233 宇隆, 1536 和大, 6585 富田, 2049 上銀, 8374 羅升, 3019 亞光]
+    JP: [6324 ハーモニック・ドライブ, 6268 ナブテスコ, 6506 安川電機, 6471 日本精工, 6481 THK, 6592 マブチモーター, 6594 ニデック]
+    KR: [277810 Rainbow Robotics, 108490 Robotis, 058610 SPG, 389500 SBB Tech, 101170 Woorim PTS, 012330 現代摩比斯, 064960 SNT Motiv]
 
   - id: drone
     name: 無人機
@@ -333,6 +345,6 @@ themes:
       ja: サイバーセキュリティ 関連株
       ko: 보안주 OR 사이버보안 관련주
     US: [CRWD CrowdStrike, PANW Palo Alto, ZS Zscaler, FTNT Fortinet, NET Cloudflare, S SentinelOne, OKTA Okta]
-    TW: [6690 安基資訊, 7765 中華資安, 6865 果核, 2480 敦陽科, 3029 零壹, 6163 華電聯網]
+    TW: [6690 安碁資訊, 7765 中華資安, 6865 果核, 2480 敦陽科, 3029 零壹, 6163 華電聯網]
     JP: [4704 トレンドマイクロ, 3692 FFRIセキュリティ, 2326 デジタルアーツ, 4493 サイバーセキュリティクラウド]
     KR: [053800 AhnLab, 263860 Genians, 150900 Fasoo, 042510 RaonSecure]
