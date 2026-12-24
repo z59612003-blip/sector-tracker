@@ -15,18 +15,23 @@
 1. 在 Telegram 搜尋 **@BotFather**，傳 `/newbot`
 2. 依指示取名字（例如「族群雷達」）和帳號（要以 `bot` 結尾，例如 `huan_sector_bot`）
 3. BotFather 會給你一串 **token**（長得像 `123456789:AAH...`）→ 先複製起來，**不要給別人**
-4. 點 BotFather 給的連結打開你的機器人，按「開始」並傳一句 `hi`（程式靠這句話找到要通知誰）
+4. 點 BotFather 給的連結打開你的機器人，按「開始」並傳一句 `hi`
+5. 查自己的聊天 ID：在瀏覽器打開 `https://api.telegram.org/bot<你的token>/getUpdates`，找 `"chat":{"id":` 後面那串數字
 
 ### 2. 把 token 存到 GitHub
 GitHub 這個專案頁面 → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**
 - Name：`TELEGRAM_BOT_TOKEN`
 - Secret：貼上剛剛的 token
 
+再新增一個：
+- Name：`TELEGRAM_CHAT_ID`
+- Secret：第 1 步查到的聊天 ID（程式只會通知這個 ID，別人傳訊息給機器人也收不到通知）
+
 ### 3. 第一次執行（測試）
 專案頁面 → **Actions** → 左邊點「族群漲勢追蹤」→ 右邊 **Run workflow** → 綠色 **Run workflow**
 約 3 分鐘後 Telegram 會收到「✅ 設定成功」和目前各市場的族群排行。
 
-> 如果沒收到：確認第 1 步有對機器人傳 `hi`（24 小時內），再按一次 Run workflow。
+> 如果沒收到：確認 `TELEGRAM_CHAT_ID` 填的是你自己的聊天 ID，再按一次 Run workflow。
 
 ### 4. 開啟儀表板網頁
 **Settings** → **Pages** → Source 選 **Deploy from a branch** → Branch 選 **gh-pages**、資料夾 **/(root)** → Save
