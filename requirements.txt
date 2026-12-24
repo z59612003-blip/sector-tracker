@@ -1,4 +1,27 @@
-yfinance>=0.2.54
-pandas>=2.0
-PyYAML>=6.0
-requests>=2.31
+# 鎖定版本：2026-12-24 排程實際安裝、測試成功的版本。
+# 固定版本可避免上游套件被換掉時偷走 Telegram 金鑰；要升級時改這裡的版本號。
+# 主要套件
+yfinance==1.9.0
+pandas==3.1.2
+PyYAML==6.0.5
+requests==2.34.2
+# 上面套件的相依套件
+beautifulsoup4==4.15.0
+certifi==2026.11.20
+cffi==2.1.1
+charset_normalizer==3.5.3
+curl_cffi==0.17.1
+idna==3.22
+lxml==6.2.1
+numpy==2.5.5
+peewee==4.5.4
+platformdirs==4.16.0
+protobuf==7.37.1
+pycparser==3.12
+python-dateutil==4.0.0
+pytz==2026.6
+soupsieve==4.1.6
+typing-extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.1
+websockets==17.4
