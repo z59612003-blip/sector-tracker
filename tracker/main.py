@@ -175,6 +175,7 @@ def run(args) -> int:
     # 6) 存檔
     days = {(now_utc - timedelta(days=i)).astimezone(TPE).date().isoformat() for i in range(-1, 4)}
     al.prune_state(state, days)
+    state.pop("telegram_chat_id", None)  # state.json 會公開，不能放聊天 ID
     data = {"generated_at": now_utc.isoformat(), "markets": result["markets"],
             "themes": result["themes"], "history": history, "missing": missing,
             "settings": settings}

@@ -48,7 +48,7 @@ def parse_rss(xml: bytes, lang: str, default_source: str = "") -> list[dict]:
     for it in root.iter("item"):
         title = (it.findtext("title") or "").strip()
         link = (it.findtext("link") or "").strip()
-        if not title or not link:
+        if not title or not link or not re.match(r"https?://", link, re.I):
             continue
         src_el = it.find("source")
         source = (src_el.text or "").strip() if src_el is not None and src_el.text else default_source

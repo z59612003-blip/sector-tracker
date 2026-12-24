@@ -2,7 +2,7 @@
 
 環境變數（在 GitHub 的 Settings → Secrets 設定）：
   TELEGRAM_BOT_TOKEN   必填（用 Telegram 的話）
-  TELEGRAM_CHAT_ID     選填；沒填時會自動從「最近傳訊息給機器人的人」抓
+  TELEGRAM_CHAT_ID     必填（用 Telegram 的話）；你的聊天 ID，放在 Secrets，不會出現在公開網頁
   LINE_CHANNEL_TOKEN   選填（用 LINE 的話）
   LINE_USER_ID         選填（用 LINE 的話）
 """
@@ -36,21 +36,15 @@ def _chunks(text: str, limit: int) -> list[str]:
 
 
 def telegram_chat_id(token: str, state: dict) -> str | None:
-    cid = os.environ.get("TELEGRAM_CHAT_ID") or state.get("telegram_chat_id")
+    """通知對象只認 GitHub Secrets 的 TELEGRAM_CHAT_ID。
+
+    以前會自動抓「最近傳訊息給機器人的人」並存進公開的 state.json；
+    這樣任何人只要先傳訊息給機器人，就可能變成通知對象，所以拿掉了。
+    """
+    cid = os.environ.get("TELEGRAM_CHAT_ID")
     if cid:
-        return str(cid)
-    try:
-        r = requests.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=15).json()
-        for upd in reversed(r.get("result", [])):
-            msg = upd.get("message") or upd.get("channel_post") or {}
-            if msg.get("chat", {}).get("id"):
-                cid = str(msg["chat"]["id"])
-                state["telegram_chat_id"] = cid
-                log.info("已自動找到 Telegram chat id")
-                return cid
-    except Exception as e:
-        log.warning("查詢 Telegram chat id 失敗：%s", e)
-    log.warning("找不到 Telegram chat id：請先在 Telegram 對你的機器人傳一句話（例如 hi），再重跑一次。")
+        return str(cid).strip()
+    log.warning("沒有設定 TELEGRAM_CHAT_ID：請到 GitHub 的 Settings → Secrets → Actions 新增你的 Telegram 聊天 ID。")
     return None
 
 
