@@ -96,6 +96,7 @@ let DATA = null, tab = "ALL", period = "r1d";
 const opened = new Set();
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => /^https?:\/\//i.test(String(u ?? "")) ? String(u) : "#";
 const pct = v => v == null ? "—" : (v > 0 ? "▲" : v < 0 ? "▼" : "") + Math.abs(v).toFixed(1) + "%";
 const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
 function heat(v) {
@@ -141,7 +142,7 @@ function detail(t) {
   }
   const news = t.news || [];
   h += `<h4>相關新聞${t.news_updated ? `<span class="muted">（${ago(t.news_updated)}更新）</span>` : ""}</h4><div class="news">` +
-    (news.length ? news.map(n => `<a href="${esc(n.link)}" target="_blank" rel="noopener"><span class="lang">${LANG[n.lang] || ""}</span>${esc(n.title)}
+    (news.length ? news.map(n => `<a href="${esc(safeUrl(n.link))}" target="_blank" rel="noopener noreferrer"><span class="lang">${LANG[n.lang] || ""}</span>${esc(n.title)}
       <div class="src">${esc(n.source)}${n.published ? "・" + ago(n.published) : ""}</div></a>`).join("") : `<div class="muted">目前沒有抓到新聞</div>`) + `</div>`;
   return h;
 }
